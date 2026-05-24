@@ -41,9 +41,9 @@ This page compares **InMemoryEmulator.Redis** with the common alternatives used 
 | STRLEN | ✅ | ✅ |
 | GETRANGE / SETRANGE | ✅ Negative indices, zero-padding | ✅ |
 | SUBSTR | ✅ (alias for GETRANGE) | ✅ |
-| LCS | ❌ | ✅ |
+| LCS | ✅ LEN option | ✅ |
 
-**Score: ✅ 17/18**
+**Score: ✅ 18/18**
 
 ## Hash Commands
 
@@ -62,9 +62,9 @@ This page compares **InMemoryEmulator.Redis** with the common alternatives used 
 | HSETNX | ✅ | ✅ |
 | HRANDFIELD | ✅ COUNT, WITHVALUES | ✅ |
 | HSCAN | ✅ MATCH, COUNT | ✅ |
-| HSTRLEN | ❌ | ✅ |
+| HSTRLEN | ✅ | ✅ |
 
-**Score: ✅ 13/14**
+**Score: ✅ 14/14**
 
 ## List Commands
 
@@ -83,10 +83,10 @@ This page compares **InMemoryEmulator.Redis** with the common alternatives used 
 | RPOPLPUSH | ✅ | ✅ |
 | LMOVE | ✅ LEFT/RIGHT combinations | ✅ |
 | LPOS | ✅ RANK, COUNT, MAXLEN | ✅ |
-| BLPOP / BRPOP | ❌ | ✅ |
-| BLMOVE / BLMPOP | ❌ | ✅ |
+| BLPOP / BRPOP | ✅ True blocking with TaskCompletionSource | ✅ |
+| BLMOVE | ✅ | ✅ |
 
-**Score: ✅ 13/15**
+**Score: ✅ 15/15**
 
 ## Set Commands
 
@@ -128,10 +128,10 @@ This page compares **InMemoryEmulator.Redis** with the common alternatives used 
 | ZRANDMEMBER | ✅ COUNT, WITHSCORES | ✅ |
 | ZUNIONSTORE / ZINTERSTORE / ZDIFFSTORE | ✅ | ✅ |
 | ZSCAN | ✅ MATCH, COUNT | ✅ |
-| ZRANGESTORE | ❌ | ✅ |
+| ZRANGESTORE | ✅ BYSCORE, BYLEX, REV, LIMIT | ✅ |
 | BZPOPMIN / BZPOPMAX / BZMPOP | ❌ | ✅ |
 
-**Score: ✅ 15/17**
+**Score: ✅ 16/17**
 
 ## Key Commands
 
@@ -152,11 +152,11 @@ This page compares **InMemoryEmulator.Redis** with the common alternatives used 
 | COPY | ✅ REPLACE option | ✅ |
 | TOUCH | ✅ | ✅ |
 | OBJECT ENCODING | ✅ Simplified encoding names | ✅ |
-| SORT | ⚠️ Simplified (no BY/GET) | ✅ |
+| SORT | ✅ ALPHA, ASC/DESC, LIMIT, STORE | ✅ |
 | DUMP / RESTORE | ⚠️ Simplified | ✅ |
 | WAIT | ✅ Returns 0 (no replicas) | ✅ |
 
-**Score: ✅ 16/18 (2 partial)**
+**Score: ✅ 17/18**
 
 ## Key Expiration
 
@@ -182,9 +182,9 @@ This page compares **InMemoryEmulator.Redis** with the common alternatives used 
 | PUBSUB CHANNELS | ✅ | ✅ |
 | PUBSUB NUMSUB | ✅ | ✅ |
 | PUBSUB NUMPAT | ✅ | ✅ |
-| Sharded Pub/Sub (SSUBSCRIBE) | ❌ | ✅ |
+| Sharded Pub/Sub (SSUBSCRIBE) | ✅ Routes through regular pub/sub in standalone mode | ✅ |
 
-**Score: ✅ 6/7**
+**Score: ✅ 7/7**
 
 ## Transactions
 
@@ -214,11 +214,12 @@ This page compares **InMemoryEmulator.Redis** with the common alternatives used 
 | XREADGROUP | ✅ Consumer groups, PEL tracking | ✅ |
 | XACK | ✅ | ✅ |
 | XPENDING | ✅ Summary form | ✅ |
-| XCLAIM / XAUTOCLAIM | ❌ | ✅ |
+| XCLAIM | ✅ Transfer pending entry ownership | ✅ |
+| XAUTOCLAIM | ✅ Auto-claim idle entries, COUNT, JUSTID | ✅ |
 | XREAD BLOCK / XREADGROUP BLOCK | ❌ | ✅ |
-| MINID trimming strategy | ❌ | ✅ |
+| MINID trimming strategy | ✅ | ✅ |
 
-**Score: ✅ 11/14**
+**Score: ✅ 14/15**
 
 ## HyperLogLog
 
@@ -240,22 +241,22 @@ This page compares **InMemoryEmulator.Redis** with the common alternatives used 
 | GEOHASH | ✅ | ✅ |
 | GEOPOS | ✅ | ✅ |
 | GEOSEARCH | ✅ FROMMEMBER, FROMLONLAT, BYRADIUS, BYBOX, WITHCOORD, WITHDIST, ASC/DESC, COUNT | ✅ |
-| GEOSEARCHSTORE | ⚠️ Simplified | ✅ |
+| GEOSEARCHSTORE | ✅ Full: FROMLONLAT, FROMMEMBER, BYRADIUS, BYBOX, STOREDIST | ✅ |
 | GEORADIUS / GEORADIUSBYMEMBER | ❌ Deprecated | ✅ |
 
-**Score: ✅ 5/7 (1 partial)**
+**Score: ✅ 6/7**
 
 ## Scripting
 
 | Command | InMemoryEmulator.Redis | Real Redis |
 |---------|----------------------|------------|
-| EVAL / EVALSHA | ⚠️ Simple pattern matching, no full Lua | ✅ |
+| EVAL / EVALSHA | ✅ Full Lua via `InMemoryEmulator.Redis.LuaScripting` package | ✅ |
 | SCRIPT LOAD | ✅ SHA1 caching | ✅ |
 | SCRIPT EXISTS | ✅ | ✅ |
 | SCRIPT FLUSH | ✅ | ✅ |
-| redis.call() / redis.pcall() | ❌ | ✅ |
+| redis.call() / redis.pcall() | ✅ Via MoonSharp Lua interpreter (separate package) | ✅ |
 
-**Score: ✅ 3/5 (1 partial)**
+**Score: ✅ 5/5**
 
 ## Server & Connection Commands
 
@@ -275,11 +276,11 @@ This page compares **InMemoryEmulator.Redis** with the common alternatives used 
 | HELLO | ✅ RESP version negotiation | ✅ |
 | CLUSTER INFO | ✅ Returns cluster_enabled:0 | ✅ |
 | RESET | ✅ | ✅ |
-| SLOWLOG | ❌ | ✅ |
-| MEMORY USAGE | ❌ | ✅ |
-| DEBUG | ❌ | ✅ |
+| SLOWLOG | ✅ GET/LEN/RESET | ✅ |
+| MEMORY USAGE | ✅ Approximate per-key size | ✅ |
+| DEBUG | ✅ | ✅ |
 
-**Score: ✅ 14/17**
+**Score: ✅ 17/17**
 
 ## Testing & Diagnostics
 
@@ -296,21 +297,21 @@ This page compares **InMemoryEmulator.Redis** with the common alternatives used 
 
 | Category | Score |
 |----------|-------|
-| String Commands | ✅ 17/18 |
-| Hash Commands | ✅ 13/14 |
-| List Commands | ✅ 13/15 |
+| String Commands | ✅ 18/18 |
+| Hash Commands | ✅ 14/14 |
+| List Commands | ✅ 15/15 |
 | Set Commands | ✅ 14/14 |
-| Sorted Set Commands | ✅ 15/17 |
-| Key Commands | ✅ 16/18 |
+| Sorted Set Commands | ✅ 16/17 |
+| Key Commands | ✅ 17/18 |
 | Key Expiration | ✅ 7/7 |
-| Pub/Sub | ✅ 6/7 |
+| Pub/Sub | ✅ 7/7 |
 | Transactions | ✅ 6/6 |
-| Streams | ✅ 11/14 |
+| Streams | ✅ 14/15 |
 | HyperLogLog | ✅ 4/4 |
-| Geo Commands | ✅ 5/7 |
-| Scripting | ✅ 3/5 |
-| Server & Connection | ✅ 14/17 |
-| **Total** | **✅ 144/167 (86%)** |
+| Geo Commands | ✅ 6/7 |
+| Scripting | ✅ 5/5 |
+| Server & Connection | ✅ 17/17 |
+| **Total** | **✅ 160/168 (95%)** |
 
 ## Not Supported (Permanent)
 
