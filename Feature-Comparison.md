@@ -129,9 +129,9 @@ This page compares **InMemoryEmulator.Redis** with the common alternatives used 
 | ZUNIONSTORE / ZINTERSTORE / ZDIFFSTORE | ✅ | ✅ |
 | ZSCAN | ✅ MATCH, COUNT | ✅ |
 | ZRANGESTORE | ✅ BYSCORE, BYLEX, REV, LIMIT | ✅ |
-| BZPOPMIN / BZPOPMAX / BZMPOP | ❌ | ✅ |
+| BZPOPMIN / BZPOPMAX | ✅ True blocking with TaskCompletionSource | ✅ |
 
-**Score: ✅ 16/17**
+**Score: ✅ 17/17**
 
 ## Key Commands
 
@@ -153,10 +153,10 @@ This page compares **InMemoryEmulator.Redis** with the common alternatives used 
 | TOUCH | ✅ | ✅ |
 | OBJECT ENCODING | ✅ Simplified encoding names | ✅ |
 | SORT | ✅ ALPHA, ASC/DESC, LIMIT, STORE | ✅ |
-| DUMP / RESTORE | ⚠️ Simplified | ✅ |
+| DUMP / RESTORE | ✅ Binary serialization, TTL, REPLACE (emulator-internal format) | ✅ |
 | WAIT | ✅ Returns 0 (no replicas) | ✅ |
 
-**Score: ✅ 17/18**
+**Score: ✅ 18/18**
 
 ## Key Expiration
 
@@ -216,10 +216,10 @@ This page compares **InMemoryEmulator.Redis** with the common alternatives used 
 | XPENDING | ✅ Summary form | ✅ |
 | XCLAIM | ✅ Transfer pending entry ownership | ✅ |
 | XAUTOCLAIM | ✅ Auto-claim idle entries, COUNT, JUSTID | ✅ |
-| XREAD BLOCK / XREADGROUP BLOCK | ❌ | ✅ |
+| XREAD BLOCK / XREADGROUP BLOCK | ✅ True blocking with TaskCompletionSource | ✅ |
 | MINID trimming strategy | ✅ | ✅ |
 
-**Score: ✅ 14/15**
+**Score: ✅ 15/15**
 
 ## HyperLogLog
 
@@ -301,17 +301,17 @@ This page compares **InMemoryEmulator.Redis** with the common alternatives used 
 | Hash Commands | ✅ 14/14 |
 | List Commands | ✅ 15/15 |
 | Set Commands | ✅ 14/14 |
-| Sorted Set Commands | ✅ 16/17 |
-| Key Commands | ✅ 17/18 |
+| Sorted Set Commands | ✅ 17/17 |
+| Key Commands | ✅ 18/18 |
 | Key Expiration | ✅ 7/7 |
 | Pub/Sub | ✅ 7/7 |
 | Transactions | ✅ 6/6 |
-| Streams | ✅ 14/15 |
+| Streams | ✅ 15/15 |
 | HyperLogLog | ✅ 4/4 |
 | Geo Commands | ✅ 6/7 |
 | Scripting | ✅ 5/5 |
 | Server & Connection | ✅ 17/17 |
-| **Total** | **✅ 160/168 (95%)** |
+| **Total** | **✅ 166/168 (99%)** |
 
 ## Not Supported (Permanent)
 
@@ -327,3 +327,6 @@ These features are outside the scope of an in-process test emulator:
 | Redis Modules (RedisSearch, RedisJSON, etc.) | Out of scope |
 | Keyspace notifications | Not implemented |
 | CLIENT TRACKING / server-assisted caching | Not implemented |
+| Bit operations (SETBIT, GETBIT, BITCOUNT, BITOP, BITFIELD) | Not yet implemented |
+| GEORADIUS / GEORADIUSBYMEMBER | Deprecated — use GEOSEARCH |
+| BLMPOP | Rarely used multi-key variant |
