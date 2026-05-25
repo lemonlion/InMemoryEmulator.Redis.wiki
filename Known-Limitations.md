@@ -48,4 +48,4 @@ These features are present but behave slightly differently from real Redis:
 
 If you find a behavioral difference between the emulator and real Redis that isn't listed here, please report it. The goal is **complete parity** — any divergence is considered a bug.
 
-All 468 integration tests are verified against real Redis (latest) in Docker to ensure parity.
+All 470 integration tests are verified against real Redis (latest) in Docker to ensure parity.

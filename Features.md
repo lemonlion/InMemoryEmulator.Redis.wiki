@@ -70,7 +70,7 @@
 | HPERSIST | ✅ | Remove per-field expiry |
 | HGETDEL | ✅ | Redis 8.0+ — Get and delete fields |
 | HGETEX | ✅ | Redis 8.0+ — Get with expiry modification |
-| HSETEX | ✅ | Redis 8.0+ — Set with per-field expiry |
+| HSETEX | ✅ | Redis 8.0+ — Set with per-field expiry, FNX/FXX |
 
 ## List Commands
 
