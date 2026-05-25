@@ -65,6 +65,10 @@
 | RPOPLPUSH | ✅ |
 | LMOVE | ✅ |
 | LPOS | ✅ |
+| BLPOP | ✅ |
+| BRPOP | ✅ |
+| BLMOVE | ✅ |
+| BLMPOP | ✅ |
 
 ## Set Commands
 
@@ -115,6 +119,9 @@
 | ZINTERSTORE | ✅ |
 | ZDIFFSTORE | ✅ |
 | ZSCAN | ✅ |
+| ZRANGESTORE | ✅ |
+| BZPOPMIN | ✅ |
+| BZPOPMAX | ✅ |
 
 ## Key Commands
 

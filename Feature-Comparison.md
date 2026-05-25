@@ -152,9 +152,9 @@ Legend:
 | **BLMOVE** | ✅ | ✅ | True blocking with TaskCompletionSource |
 | **BRPOPLPUSH** | ❌ | ✅ | Deprecated since 6.2.0 — use BLMOVE |
 | **LMPOP** | ❌ | ✅ | Redis 7.0 — pop from multiple lists |
-| **BLMPOP** | ❌ | ✅ | Redis 7.0 — blocking LMPOP |
+| **BLMPOP** | ✅ | ✅ | Redis 7.0 — blocking LMPOP |
 
-**List Commands: ✅ 19 of 22**
+**List Commands: ✅ 20 of 22**
 
 ### Set Commands
 
@@ -613,7 +613,7 @@ These features are feasible and may be added in a future release:
 | **ZRANGE** extended syntax (BYSCORE, BYLEX, REV, LIMIT) | Available in ZRANGESTORE but not ZRANGE |
 | **ZRANK / ZREVRANK** WITHSCORE option | Redis 7.2+ |
 | **ZMPOP / BZMPOP** | Multi-key sorted set pop |
-| **LMPOP / BLMPOP** | Multi-key list pop |
+| **LMPOP** | Non-blocking multi-key list pop |
 | **BRPOPLPUSH** | Deprecated — use BLMOVE |
 | **Hash per-field expiry** (HEXPIRE, HTTL, HPERSIST, etc.) | Redis 7.4+ — 12 commands |
 | **HGETDEL, HGETEX, HSETEX** | Redis 7.4+ |

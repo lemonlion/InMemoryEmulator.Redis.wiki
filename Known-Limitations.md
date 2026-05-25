@@ -28,7 +28,7 @@ These features are present but behave slightly differently from real Redis:
 | Active expiry timing | May differ slightly in timing | Samples exactly 20 keys per 100ms cycle |
 | WAIT | Always returns 0 (no replicas) | Returns number of replicas that acknowledged write |
 | DUMP/RESTORE | Custom binary format (roundtrips within emulator, not wire-compatible with real Redis RDB format) | Uses RDB serialization format |
-| Blocking commands (BLPOP, BRPOP, BZPOPMIN, etc.) | Blocking with timeout capped at 5s for zero-timeout to prevent test hangs | Blocks indefinitely with timeout 0 |
+| Blocking commands (BLPOP, BRPOP, BLMPOP, BZPOPMIN, etc.) | Blocking with timeout capped at 5s for zero-timeout to prevent test hangs | Blocks indefinitely with timeout 0 |
 | Lua scripting | Full Lua via MoonSharp (requires separate `InMemoryEmulator.Redis.LuaScripting` package). Without the package, only simple patterns like `return 1` are handled. | Built-in Lua interpreter |
 | HyperLogLog precision | Uses SHA-256 based hashing; cardinality estimates may differ slightly from real Redis | Uses specific HyperLogLog++ algorithm with dense/sparse encoding |
 
@@ -37,7 +37,6 @@ These features are present but behave slightly differently from real Redis:
 | Feature | Reason |
 |---------|--------|
 | GEORADIUS / GEORADIUSBYMEMBER | Deprecated since Redis 6.2 — use GEOSEARCH instead |
-| BLMPOP | Multi-key variant of blocking list pop (rarely used) |
 | Bit operations (SETBIT, GETBIT, BITCOUNT, BITOP, BITFIELD, BITPOS) | Not yet implemented |
 | OBJECT HELP / OBJECT FREQ | Minimal OBJECT support |
 | SUBSCRIBE multi-channel confirmation | Redis sends one confirmation per channel; emulator sends one for the last channel |
@@ -47,4 +46,4 @@ These features are present but behave slightly differently from real Redis:
 
 If you find a behavioral difference between the emulator and real Redis that isn't listed here, please report it. The goal is **complete parity** — any divergence is considered a bug.
 
-All 250 integration tests are verified against real Redis 7 in Docker to ensure parity.
+All 257 integration tests are verified against real Redis 7 in Docker to ensure parity.
