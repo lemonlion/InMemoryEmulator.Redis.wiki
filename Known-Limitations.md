@@ -36,8 +36,8 @@ These features are present but behave slightly differently from real Redis:
 
 | Feature | Reason |
 |---------|--------|
-| GEORADIUS / GEORADIUSBYMEMBER | Deprecated since Redis 6.2 — use GEOSEARCH instead |
-| Bit operations (SETBIT, GETBIT, BITCOUNT, BITOP, BITFIELD, BITPOS) | Not yet implemented |
+| Redis Functions (FUNCTION, FCALL, FCALL_RO) | Redis 7.0+ — 9 commands, could be added |
+| CLIENT KILL / PAUSE / UNPAUSE / UNBLOCK | Connection management — could be added |
 | OBJECT HELP / OBJECT FREQ | Minimal OBJECT support |
 | SUBSCRIBE multi-channel confirmation | Redis sends one confirmation per channel; emulator sends one for the last channel |
 | CONFIG SET side effects | CONFIG SET accepts commands but doesn't change emulator behavior |
@@ -46,4 +46,4 @@ These features are present but behave slightly differently from real Redis:
 
 If you find a behavioral difference between the emulator and real Redis that isn't listed here, please report it. The goal is **complete parity** — any divergence is considered a bug.
 
-All 257 integration tests are verified against real Redis 7 in Docker to ensure parity.
+All 468 integration tests are verified against real Redis 7 in Docker to ensure parity.

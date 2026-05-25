@@ -1,6 +1,6 @@
 # Feature Comparison
 
-> **Applies to**: InMemoryEmulator.Redis v1.0.0+
+> **Applies to**: InMemoryEmulator.Redis v1.0.2+
 
 ## In-Memory Emulator vs Alternatives
 
@@ -76,15 +76,15 @@ Legend:
 
 | Command | In-Memory | Real Redis | Notes |
 |---------|:---:|:---:|-------|
-| **SETBIT** | ❌ | ✅ | Set bit at offset |
-| **GETBIT** | ❌ | ✅ | Get bit at offset |
-| **BITCOUNT** | ❌ | ✅ | Count set bits in a range |
-| **BITOP** | ❌ | ✅ | AND, OR, XOR, NOT between keys |
-| **BITFIELD** | ❌ | ✅ | GET, SET, INCRBY, OVERFLOW |
-| **BITFIELD_RO** | ❌ | ✅ | Read-only variant |
-| **BITPOS** | ❌ | ✅ | Find first 0 or 1 bit |
+| **SETBIT** | ✅ | ✅ | Set bit at offset |
+| **GETBIT** | ✅ | ✅ | Get bit at offset |
+| **BITCOUNT** | ✅ | ✅ | Count set bits in a range (BYTE/BIT) |
+| **BITOP** | ✅ | ✅ | AND, OR, XOR, NOT between keys |
+| **BITFIELD** | ✅ | ✅ | GET, SET, INCRBY, OVERFLOW (WRAP/SAT/FAIL) |
+| **BITFIELD_RO** | ✅ | ✅ | Read-only variant |
+| **BITPOS** | ✅ | ✅ | Find first 0 or 1 bit |
 
-**Bitmap Commands: ❌ 0 of 7**
+**Bitmap Commands: ✅ 7 of 7**
 
 ### Hash Commands
 
@@ -109,20 +109,20 @@ Legend:
 | **HSCAN** | ✅ | ✅ | MATCH, COUNT |
 | **HSTRLEN** | ✅ | ✅ | |
 | **Per-field expiry (Redis 7.4+)** | | | |
-| **HEXPIRE** | ❌ | ✅ | Per-field expiration in seconds |
-| **HEXPIREAT** | ❌ | ✅ | Per-field expiration at Unix timestamp |
-| **HEXPIRETIME** | ❌ | ✅ | Get per-field expiry as Unix timestamp |
-| **HPEXPIRE** | ❌ | ✅ | Per-field expiration in milliseconds |
-| **HPEXPIREAT** | ❌ | ✅ | Per-field expiration at Unix timestamp (ms) |
-| **HPEXPIRETIME** | ❌ | ✅ | Get per-field expiry as Unix timestamp (ms) |
-| **HPERSIST** | ❌ | ✅ | Remove per-field expiration |
-| **HPTTL** | ❌ | ✅ | Per-field time-to-live in milliseconds |
-| **HTTL** | ❌ | ✅ | Per-field time-to-live in seconds |
-| **HGETDEL** | ❌ | ✅ | Get field value and delete it |
-| **HGETEX** | ❌ | ✅ | Get field value with expiry modification |
-| **HSETEX** | ❌ | ✅ | Set field with per-field expiration |
+| **HEXPIRE** | ✅ | ✅ | Per-field expiration in seconds (NX/XX/GT/LT) |
+| **HEXPIREAT** | ✅ | ✅ | Per-field expiration at Unix timestamp |
+| **HEXPIRETIME** | ✅ | ✅ | Get per-field expiry as Unix timestamp |
+| **HPEXPIRE** | ✅ | ✅ | Per-field expiration in milliseconds |
+| **HPEXPIREAT** | ✅ | ✅ | Per-field expiration at Unix timestamp (ms) |
+| **HPEXPIRETIME** | ✅ | ✅ | Get per-field expiry as Unix timestamp (ms) |
+| **HPERSIST** | ✅ | ✅ | Remove per-field expiration |
+| **HPTTL** | ✅ | ✅ | Per-field time-to-live in milliseconds |
+| **HTTL** | ✅ | ✅ | Per-field time-to-live in seconds |
+| **HGETDEL** | ✅ | ✅ | Get field value and delete it |
+| **HGETEX** | ✅ | ✅ | Get field value with expiry modification |
+| **HSETEX** | ✅ | ✅ | Set field with per-field expiration |
 
-**Hash Commands: ✅ 16 of 28** (16 of 16 core; 0 of 12 per-field expiry)
+**Hash Commands: ✅ 28 of 28**
 
 ### List Commands
 
@@ -150,11 +150,11 @@ Legend:
 | **BLPOP** | ✅ | ✅ | True blocking with TaskCompletionSource |
 | **BRPOP** | ✅ | ✅ | True blocking with TaskCompletionSource |
 | **BLMOVE** | ✅ | ✅ | True blocking with TaskCompletionSource |
-| **BRPOPLPUSH** | ❌ | ✅ | Deprecated since 6.2.0 — use BLMOVE |
-| **LMPOP** | ❌ | ✅ | Redis 7.0 — pop from multiple lists |
+| **BRPOPLPUSH** | ✅ | ✅ | Deprecated since 6.2.0 — use BLMOVE |
+| **LMPOP** | ✅ | ✅ | Redis 7.0 — pop from multiple lists |
 | **BLMPOP** | ✅ | ✅ | Redis 7.0 — blocking LMPOP |
 
-**List Commands: ✅ 20 of 22**
+**List Commands: ✅ 22 of 22**
 
 ### Set Commands
 
@@ -194,17 +194,17 @@ Legend:
 | **ZSCORE** | ✅ | ✅ | |
 | **ZMSCORE** | ✅ | ✅ | |
 | **ZRANK** | ✅ | ✅ | |
-| ↳ WITHSCORE (Redis 7.2) | ❌ | ✅ | |
+| ↳ WITHSCORE (Redis 7.2) | ✅ | ✅ | |
 | **ZREVRANK** | ✅ | ✅ | |
-| ↳ WITHSCORE (Redis 7.2) | ❌ | ✅ | |
+| ↳ WITHSCORE (Redis 7.2) | ✅ | ✅ | |
 | **ZCARD** | ✅ | ✅ | |
 | **ZCOUNT** | ✅ | ✅ | Exclusive bounds, +inf, -inf |
 | **ZINCRBY** | ✅ | ✅ | |
-| **ZRANGE** | ⚠️ | ✅ | Index-based with WITHSCORES only |
-| ↳ BYSCORE | ❌ | ✅ | Use ZRANGEBYSCORE or ZRANGESTORE instead |
-| ↳ BYLEX | ❌ | ✅ | Use ZRANGEBYLEX or ZRANGESTORE instead |
-| ↳ REV | ❌ | ✅ | Use ZREVRANGE or ZRANGESTORE instead |
-| ↳ LIMIT offset count | ❌ | ✅ | Available in ZRANGESTORE |
+| **ZRANGE** | ✅ | ✅ | Full unified syntax (Redis 6.2+) |
+| ↳ BYSCORE | ✅ | ✅ | |
+| ↳ BYLEX | ✅ | ✅ | |
+| ↳ REV | ✅ | ✅ | |
+| ↳ LIMIT offset count | ✅ | ✅ | |
 | ↳ WITHSCORES | ✅ | ✅ | |
 | **ZREVRANGE** | ✅ | ✅ | Deprecated since 6.2.0; WITHSCORES |
 | **ZRANGEBYSCORE** | ✅ | ✅ | Deprecated since 6.2.0; exclusive bounds, LIMIT, WITHSCORES |
@@ -217,22 +217,22 @@ Legend:
 | **BZPOPMIN** | ✅ | ✅ | True blocking with TaskCompletionSource |
 | **BZPOPMAX** | ✅ | ✅ | True blocking with TaskCompletionSource |
 | **ZRANDMEMBER** | ✅ | ✅ | COUNT (positive / negative), WITHSCORES |
-| **ZUNIONSTORE** | ⚠️ | ✅ | Sums scores; WEIGHTS and AGGREGATE not implemented |
-| **ZINTERSTORE** | ⚠️ | ✅ | Sums scores; WEIGHTS and AGGREGATE not implemented |
+| **ZUNIONSTORE** | ✅ | ✅ | WEIGHTS, AGGREGATE (SUM/MIN/MAX) |
+| **ZINTERSTORE** | ✅ | ✅ | WEIGHTS, AGGREGATE (SUM/MIN/MAX) |
 | **ZDIFFSTORE** | ✅ | ✅ | |
 | **ZSCAN** | ✅ | ✅ | MATCH, COUNT |
 | **ZRANGESTORE** | ✅ | ✅ | BYSCORE, BYLEX, REV, LIMIT |
-| **ZREMRANGEBYLEX** | ❌ | ✅ | Remove members in lexicographic range |
-| **ZREMRANGEBYRANK** | ❌ | ✅ | Remove members by rank range |
-| **ZREMRANGEBYSCORE** | ❌ | ✅ | Remove members by score range |
-| **ZDIFF** | ❌ | ✅ | Non-store variant |
-| **ZUNION** | ❌ | ✅ | Non-store variant |
-| **ZINTER** | ❌ | ✅ | Non-store variant |
-| **ZINTERCARD** | ❌ | ✅ | Redis 7.0 — intersection cardinality with LIMIT |
-| **ZMPOP** | ❌ | ✅ | Redis 7.0 — pop from multiple sorted sets |
-| **BZMPOP** | ❌ | ✅ | Redis 7.0 — blocking ZMPOP |
+| **ZREMRANGEBYLEX** | ✅ | ✅ | Remove members in lexicographic range |
+| **ZREMRANGEBYRANK** | ✅ | ✅ | Remove members by rank range |
+| **ZREMRANGEBYSCORE** | ✅ | ✅ | Remove members by score range |
+| **ZDIFF** | ✅ | ✅ | Non-store variant, WITHSCORES |
+| **ZUNION** | ✅ | ✅ | Non-store variant, WEIGHTS, AGGREGATE, WITHSCORES |
+| **ZINTER** | ✅ | ✅ | Non-store variant, WEIGHTS, AGGREGATE, WITHSCORES |
+| **ZINTERCARD** | ✅ | ✅ | Redis 7.0 — intersection cardinality with LIMIT |
+| **ZMPOP** | ✅ | ✅ | Redis 7.0 — pop from multiple sorted sets |
+| **BZMPOP** | ✅ | ✅ | Redis 7.0 — blocking ZMPOP |
 
-**Sorted Set Commands: ✅ 24 of 36** (2 partial)
+**Sorted Set Commands: ✅ 36 of 36**
 
 ### Key Commands
 
@@ -272,14 +272,14 @@ Legend:
 | ↳ HELP | ✅ | ✅ | |
 | **DUMP** | ⚠️ | ✅ | Emulator-internal format (not cross-compatible with real Redis) |
 | **RESTORE** | ⚠️ | ✅ | Emulator-internal format, TTL, REPLACE |
-| **SORT** | ⚠️ | ✅ | ALPHA, ASC/DESC, LIMIT, STORE — BY/GET patterns accepted but ignored |
-| **SORT_RO** | ⚠️ | ✅ | Same limitations as SORT |
+| **SORT** | ✅ | ✅ | ALPHA, ASC/DESC, LIMIT, STORE, BY pattern, GET pattern (string and hash) |
+| **SORT_RO** | ✅ | ✅ | Read-only variant of SORT |
 | **WAIT** | ✅ | ✅ | Always returns 0 (no replicas) |
-| **MOVE** | ❌ | ✅ | Move key between databases |
+| **MOVE** | ✅ | ✅ | Move key between databases |
 | **MIGRATE** | ❌ | ✅ | Multi-instance operation |
 | **WAITAOF** | ❌ | ✅ | Redis 7.2 — no AOF in emulator |
 
-**Key Commands: ✅ 27 of 30** (4 partial)
+**Key Commands: ✅ 28 of 30**
 
 ### Key Expiration Behavior
 
@@ -323,9 +323,9 @@ Legend:
 | ↳ SHARDNUMSUB | ✅ | ✅ | Routes through regular channels (standalone) |
 | **SSUBSCRIBE** | ✅ | ✅ | Routes through regular pub/sub (standalone mode) |
 | **SUNSUBSCRIBE** | ✅ | ✅ | Routes through regular pub/sub (standalone mode) |
-| **SPUBLISH** | ❌ | ✅ | Sharded publish — not yet implemented |
+| **SPUBLISH** | ✅ | ✅ | Sharded publish — routes through regular pub/sub (standalone) |
 
-**Pub/Sub Commands: ✅ 12 of 13**
+**Pub/Sub Commands: ✅ 13 of 13**
 
 ### Transaction Commands
 
@@ -359,32 +359,32 @@ Legend:
 | ↳ $ (new messages only) | ✅ | ✅ | |
 | **XTRIM** | ✅ | ✅ | MAXLEN, MINID, ~ |
 | **XDEL** | ✅ | ✅ | |
-| **XINFO** | ⚠️ | ✅ | |
+| **XINFO** | ✅ | ✅ | |
 | ↳ STREAM | ✅ | ✅ | |
 | ↳ GROUPS | ✅ | ✅ | |
-| ↳ CONSUMERS | ❌ | ✅ | List consumers in a group |
-| **XGROUP** | ⚠️ | ✅ | |
+| ↳ CONSUMERS | ✅ | ✅ | List consumers in a group |
+| **XGROUP** | ✅ | ✅ | |
 | ↳ CREATE | ✅ | ✅ | MKSTREAM option |
 | ↳ DESTROY | ✅ | ✅ | |
 | ↳ SETID | ✅ | ✅ | |
-| ↳ CREATECONSUMER | ❌ | ✅ | Explicitly create a consumer |
-| ↳ DELCONSUMER | ❌ | ✅ | Delete a consumer from a group |
+| ↳ CREATECONSUMER | ✅ | ✅ | Explicitly create a consumer |
+| ↳ DELCONSUMER | ✅ | ✅ | Delete a consumer from a group |
 | **XREADGROUP** | ✅ | ✅ | |
 | ↳ GROUP consumer | ✅ | ✅ | |
 | ↳ COUNT | ✅ | ✅ | |
 | ↳ BLOCK | ✅ | ✅ | True blocking |
 | ↳ NOACK | ✅ | ✅ | |
 | **XACK** | ✅ | ✅ | |
-| **XPENDING** | ⚠️ | ✅ | |
+| **XPENDING** | ✅ | ✅ | |
 | ↳ Summary form | ✅ | ✅ | |
-| ↳ Extended/range form | ❌ | ✅ | Returns empty array |
+| ↳ Extended/range form | ✅ | ✅ | IDLE, consumer filter |
 | **XCLAIM** | ✅ | ✅ | Transfer pending entry ownership |
 | **XAUTOCLAIM** | ✅ | ✅ | |
 | ↳ COUNT | ✅ | ✅ | |
 | ↳ JUSTID | ✅ | ✅ | |
-| **XSETID** | ❌ | ✅ | Set last ID of a stream |
+| **XSETID** | ✅ | ✅ | Set last ID of a stream |
 
-**Stream Commands: ✅ 14 of 18** (3 partial)
+**Stream Commands: ✅ 18 of 18**
 
 ### Geo Commands
 
@@ -408,12 +408,12 @@ Legend:
 | ↳ WITHDIST | ✅ | ✅ | |
 | **GEOSEARCHSTORE** | ✅ | ✅ | |
 | ↳ STOREDIST | ✅ | ✅ | |
-| **GEORADIUS** | ❌ | ✅ | Deprecated since 6.2.0 — use GEOSEARCH |
-| **GEORADIUS_RO** | ❌ | ✅ | Deprecated since 6.2.0 — use GEOSEARCH |
-| **GEORADIUSBYMEMBER** | ❌ | ✅ | Deprecated since 6.2.0 — use GEOSEARCH |
-| **GEORADIUSBYMEMBER_RO** | ❌ | ✅ | Deprecated since 6.2.0 — use GEOSEARCH |
+| **GEORADIUS** | ✅ | ✅ | Deprecated since 6.2.0 — use GEOSEARCH |
+| **GEORADIUS_RO** | ✅ | ✅ | Deprecated since 6.2.0 — use GEOSEARCH |
+| **GEORADIUSBYMEMBER** | ✅ | ✅ | Deprecated since 6.2.0 — use GEOSEARCH |
+| **GEORADIUSBYMEMBER_RO** | ✅ | ✅ | Deprecated since 6.2.0 — use GEOSEARCH |
 
-**Geo Commands: ✅ 6 of 10** (4 unsupported are deprecated)
+**Geo Commands: ✅ 10 of 10**
 
 ### Scripting & Functions
 
@@ -426,7 +426,7 @@ Legend:
 | **SCRIPT LOAD** | ✅ | ✅ | SHA1 caching |
 | **SCRIPT EXISTS** | ✅ | ✅ | |
 | **SCRIPT FLUSH** | ✅ | ✅ | |
-| **SCRIPT KILL** | ❌ | ✅ | Kill running script |
+| **SCRIPT KILL** | ✅ | ✅ | No-op (scripts run synchronously in emulator) |
 | redis.call() / redis.pcall() | ✅ | ✅ | Via MoonSharp Lua interpreter |
 | **FUNCTION LOAD** | ❌ | ✅ | Redis 7.0 — Functions subsystem |
 | **FUNCTION LIST** | ❌ | ✅ | Redis 7.0 |
@@ -438,7 +438,7 @@ Legend:
 | **FCALL** | ❌ | ✅ | Redis 7.0 |
 | **FCALL_RO** | ❌ | ✅ | Redis 7.0 |
 
-**Scripting: ✅ 7 of 8 (EVAL/SCRIPT)**
+**Scripting: ✅ 8 of 8 (EVAL/SCRIPT)**
 **Functions: ❌ 0 of 9**
 
 ### Connection Commands
@@ -460,7 +460,7 @@ Legend:
 | ↳ LIST | ✅ | ✅ | Simplified output |
 | ↳ NO-EVICT | ✅ | ✅ | Accepted (no-op — no eviction in emulator) |
 | ↳ NO-TOUCH | ✅ | ✅ | Accepted (no-op — no LRU/LFU in emulator) |
-| ↳ SETINFO | ❌ | ✅ | Set client library info |
+| ↳ SETINFO | ✅ | ✅ | Set client library info (lib-name, lib-ver) |
 | ↳ KILL | ❌ | ✅ | Kill client connections |
 | ↳ PAUSE / UNPAUSE | ❌ | ✅ | Pause/resume client processing |
 | ↳ UNBLOCK | ❌ | ✅ | Unblock blocked client |
@@ -470,7 +470,7 @@ Legend:
 | ↳ TRACKINGINFO | ❌ | ✅ | Server-assisted client caching |
 | ↳ GETREDIR | ❌ | ✅ | Server-assisted client caching |
 
-**Connection Commands: ✅ 14 of 24**
+**Connection Commands: ✅ 15 of 24**
 
 ### Server Commands
 
@@ -509,7 +509,7 @@ Legend:
 | **DEBUG** | ⚠️ | ✅ | |
 | ↳ SLEEP | ⚠️ | ✅ | Accepted (no-op) |
 | ↳ Other subcommands | ❌ | ✅ | |
-| **SWAPDB** | ❌ | ✅ | Returns error |
+| **SWAPDB** | ✅ | ✅ | Atomic database swap |
 | **ACL** (all subcommands) | ❌ | ✅ | No ACL system — simple password AUTH only |
 | **BGSAVE** | ❌ | ✅ | No persistence |
 | **BGREWRITEAOF** | ❌ | ✅ | No persistence |
@@ -554,24 +554,23 @@ Legend:
 | Category | Supported | Total | Coverage |
 |----------|:---------:|:-----:|:--------:|
 | String Commands | 22 | 22 | ✅ 100% |
-| Bitmap Commands | 0 | 7 | ❌ 0% |
+| Bitmap Commands | 7 | 7 | ✅ 100% |
 | Hash Commands (core) | 16 | 16 | ✅ 100% |
-| Hash Commands (field expiry, Redis 7.4) | 0 | 12 | ❌ 0% |
-| List Commands | 19 | 22 | ⚠️ 86% |
+| Hash Commands (field expiry, Redis 7.4) | 12 | 12 | ✅ 100% |
+| List Commands | 22 | 22 | ✅ 100% |
 | Set Commands | 17 | 17 | ✅ 100% |
-| Sorted Set Commands | 24 | 36 | ⚠️ 67% |
-| Key Commands | 27 | 30 | ⚠️ 90% |
+| Sorted Set Commands | 36 | 36 | ✅ 100% |
+| Key Commands | 28 | 30 | ✅ 93% |
 | Key Expiration | 7 | 7 | ✅ 100% |
 | HyperLogLog Commands | 3 | 3 | ✅ 100% |
-| Pub/Sub Commands | 12 | 13 | ✅ 92% |
+| Pub/Sub Commands | 13 | 13 | ✅ 100% |
 | Transaction Commands | 5 | 5 | ✅ 100% |
-| Stream Commands | 14 | 18 | ⚠️ 78% |
-| Geo Commands | 6 | 10 | ⚠️ 60% |
-| ↳ Excluding deprecated | 6 | 6 | ✅ 100% |
-| Scripting (EVAL/SCRIPT) | 7 | 8 | ⚠️ 88% |
+| Stream Commands | 18 | 18 | ✅ 100% |
+| Geo Commands | 10 | 10 | ✅ 100% |
+| Scripting (EVAL/SCRIPT) | 8 | 8 | ✅ 100% |
 | Functions (Redis 7.0) | 0 | 9 | ❌ 0% |
-| Connection Commands | 14 | 24 | ⚠️ 58% |
-| Server Commands (core) | ~14 | ~46 | ⚠️ ~30% |
+| Connection Commands | 15 | 24 | ⚠️ 63% |
+| Server Commands (core) | ~15 | ~46 | ⚠️ ~33% |
 
 > **Note:** Server-side commands that aren't applicable to an in-process test emulator (persistence, replication, cluster management, ACL, modules) account for most of the gap. Among commands relevant to application-level integration testing, coverage is significantly higher.
 
@@ -605,30 +604,8 @@ These features are feasible and may be added in a future release:
 
 | Feature | Notes |
 |---------|-------|
-| **Bitmap commands** (BITCOUNT, BITFIELD, BITOP, BITPOS, GETBIT, SETBIT) | 7 commands |
-| **Sorted set removals** (ZREMRANGEBYLEX, ZREMRANGEBYRANK, ZREMRANGEBYSCORE) | Commonly used |
-| **Sorted set standalone ops** (ZDIFF, ZINTER, ZUNION) | Non-store variants |
-| **ZINTERCARD** | Intersection cardinality |
-| **ZUNIONSTORE / ZINTERSTORE** WEIGHTS and AGGREGATE | Currently sums scores only |
-| **ZRANGE** extended syntax (BYSCORE, BYLEX, REV, LIMIT) | Available in ZRANGESTORE but not ZRANGE |
-| **ZRANK / ZREVRANK** WITHSCORE option | Redis 7.2+ |
-| **ZMPOP / BZMPOP** | Multi-key sorted set pop |
-| **LMPOP** | Non-blocking multi-key list pop |
-| **BRPOPLPUSH** | Deprecated — use BLMOVE |
-| **Hash per-field expiry** (HEXPIRE, HTTL, HPERSIST, etc.) | Redis 7.4+ — 12 commands |
-| **HGETDEL, HGETEX, HSETEX** | Redis 7.4+ |
 | **Redis Functions** (FUNCTION, FCALL, FCALL_RO) | Redis 7.0+ — 9 commands |
-| **SPUBLISH** | Sharded publish |
-| **XGROUP CREATECONSUMER / DELCONSUMER** | Stream consumer management |
-| **XINFO CONSUMERS** | List consumers in a group |
-| **XSETID** | Set stream last ID |
-| **XPENDING** extended/range form | Currently returns empty array |
-| **MOVE** | Move key between databases |
-| **SORT / SORT_RO** BY and GET patterns | Currently accepted but silently ignored |
-| **SWAPDB** | Currently returns error |
-| **CLIENT SETINFO, KILL, PAUSE/UNPAUSE** | Connection management |
-| **GEORADIUS / GEORADIUSBYMEMBER** | Deprecated — use GEOSEARCH |
-| **SCRIPT KILL** | Kill running script |
+| **CLIENT KILL, PAUSE/UNPAUSE, UNBLOCK** | Connection management |
 | **Keyspace notifications** | Pub/sub on key events |
 
 ---
@@ -659,7 +636,7 @@ These features are feasible and may be added in a future release:
 
 ### Docker Redis
 - Parity verification against real Redis
-- Testing features not yet in the emulator (bitmaps, FUNCTION, etc.)
+- Testing features not yet in the emulator (FUNCTION, etc.)
 - End-to-end testing with multiple services
 - Performance benchmarking
 

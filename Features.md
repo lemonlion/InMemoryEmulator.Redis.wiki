@@ -24,26 +24,53 @@
 | STRLEN | ✅ | |
 | GETRANGE | ✅ | Negative indices supported |
 | SETRANGE | ✅ | |
+| SUBSTR | ✅ | Alias for GETRANGE |
+| LCS | ✅ | LEN, IDX, MINMATCHLEN, WITHMATCHLEN |
+
+## Bitmap Commands
+
+| Command | Status | Notes |
+|---------|--------|-------|
+| SETBIT | ✅ | |
+| GETBIT | ✅ | |
+| BITCOUNT | ✅ | BYTE/BIT range |
+| BITOP | ✅ | AND, OR, XOR, NOT |
+| BITFIELD | ✅ | GET, SET, INCRBY, OVERFLOW (WRAP/SAT/FAIL) |
+| BITFIELD_RO | ✅ | Read-only variant |
+| BITPOS | ✅ | BYTE/BIT range |
 
 ## Hash Commands
 
-| Command | Status |
-|---------|--------|
-| HSET | ✅ |
-| HGET | ✅ |
-| HDEL | ✅ |
-| HEXISTS | ✅ |
-| HGETALL | ✅ |
-| HKEYS | ✅ |
-| HVALS | ✅ |
-| HLEN | ✅ |
-| HMSET | ✅ |
-| HMGET | ✅ |
-| HINCRBY | ✅ |
-| HINCRBYFLOAT | ✅ |
-| HSETNX | ✅ |
-| HRANDFIELD | ✅ |
-| HSCAN | ✅ |
+| Command | Status | Notes |
+|---------|--------|-------|
+| HSET | ✅ | Multiple field-value pairs |
+| HGET | ✅ | |
+| HDEL | ✅ | |
+| HEXISTS | ✅ | |
+| HGETALL | ✅ | |
+| HKEYS | ✅ | |
+| HVALS | ✅ | |
+| HLEN | ✅ | |
+| HMSET | ✅ | |
+| HMGET | ✅ | |
+| HINCRBY | ✅ | |
+| HINCRBYFLOAT | ✅ | |
+| HSETNX | ✅ | |
+| HRANDFIELD | ✅ | |
+| HSCAN | ✅ | |
+| HSTRLEN | ✅ | |
+| HEXPIRE | ✅ | Per-field expiry, NX/XX/GT/LT |
+| HPEXPIRE | ✅ | Per-field expiry (ms) |
+| HEXPIREAT | ✅ | Per-field expiry at timestamp |
+| HPEXPIREAT | ✅ | Per-field expiry at timestamp (ms) |
+| HTTL | ✅ | Per-field TTL (seconds) |
+| HPTTL | ✅ | Per-field TTL (ms) |
+| HEXPIRETIME | ✅ | Per-field expiry timestamp |
+| HPEXPIRETIME | ✅ | Per-field expiry timestamp (ms) |
+| HPERSIST | ✅ | Remove per-field expiry |
+| HGETDEL | ✅ | Get and delete fields |
+| HGETEX | ✅ | Get with expiry modification |
+| HSETEX | ✅ | Set with per-field expiry |
 
 ## List Commands
 
@@ -69,6 +96,8 @@
 | BRPOP | ✅ |
 | BLMOVE | ✅ |
 | BLMPOP | ✅ |
+| LMPOP | ✅ |
+| BRPOPLPUSH | ✅ |
 
 ## Set Commands
 
@@ -94,71 +123,89 @@
 
 ## Sorted Set Commands
 
-| Command | Status |
-|---------|--------|
+| Command | Status | Notes |
+|---------|--------|-------|
 | ZADD | ✅ | NX, XX, GT, LT, CH |
-| ZREM | ✅ |
-| ZSCORE | ✅ |
-| ZMSCORE | ✅ |
-| ZRANK | ✅ |
-| ZREVRANK | ✅ |
-| ZCARD | ✅ |
-| ZCOUNT | ✅ |
-| ZINCRBY | ✅ |
-| ZRANGE | ✅ |
-| ZREVRANGE | ✅ |
-| ZRANGEBYSCORE | ✅ |
-| ZREVRANGEBYSCORE | ✅ |
-| ZRANGEBYLEX | ✅ |
-| ZREVRANGEBYLEX | ✅ |
-| ZLEXCOUNT | ✅ |
-| ZPOPMIN | ✅ |
-| ZPOPMAX | ✅ |
-| ZRANDMEMBER | ✅ |
-| ZUNIONSTORE | ✅ |
-| ZINTERSTORE | ✅ |
-| ZDIFFSTORE | ✅ |
-| ZSCAN | ✅ |
-| ZRANGESTORE | ✅ |
-| BZPOPMIN | ✅ |
-| BZPOPMAX | ✅ |
+| ZREM | ✅ | |
+| ZSCORE | ✅ | |
+| ZMSCORE | ✅ | |
+| ZRANK | ✅ | WITHSCORE |
+| ZREVRANK | ✅ | WITHSCORE |
+| ZCARD | ✅ | |
+| ZCOUNT | ✅ | |
+| ZINCRBY | ✅ | |
+| ZRANGE | ✅ | BYSCORE, BYLEX, REV, LIMIT, WITHSCORES |
+| ZREVRANGE | ✅ | |
+| ZRANGEBYSCORE | ✅ | |
+| ZREVRANGEBYSCORE | ✅ | |
+| ZRANGEBYLEX | ✅ | |
+| ZREVRANGEBYLEX | ✅ | |
+| ZLEXCOUNT | ✅ | |
+| ZPOPMIN | ✅ | |
+| ZPOPMAX | ✅ | |
+| ZRANDMEMBER | ✅ | |
+| ZUNIONSTORE | ✅ | WEIGHTS, AGGREGATE (SUM/MIN/MAX) |
+| ZINTERSTORE | ✅ | WEIGHTS, AGGREGATE (SUM/MIN/MAX) |
+| ZDIFFSTORE | ✅ | |
+| ZSCAN | ✅ | |
+| ZRANGESTORE | ✅ | |
+| BZPOPMIN | ✅ | |
+| BZPOPMAX | ✅ | |
+| ZREMRANGEBYLEX | ✅ | |
+| ZREMRANGEBYRANK | ✅ | |
+| ZREMRANGEBYSCORE | ✅ | |
+| ZDIFF | ✅ | WITHSCORES |
+| ZUNION | ✅ | WEIGHTS, AGGREGATE, WITHSCORES |
+| ZINTER | ✅ | WEIGHTS, AGGREGATE, WITHSCORES |
+| ZINTERCARD | ✅ | LIMIT |
+| ZMPOP | ✅ | MIN/MAX, COUNT |
+| BZMPOP | ✅ | Blocking |
 
 ## Key Commands
 
-| Command | Status |
-|---------|--------|
-| DEL | ✅ |
-| UNLINK | ✅ |
-| EXISTS | ✅ |
+| Command | Status | Notes |
+|---------|--------|-------|
+| DEL | ✅ | |
+| UNLINK | ✅ | |
+| EXISTS | ✅ | |
 | EXPIRE | ✅ | NX, XX, GT, LT options |
-| PEXPIRE | ✅ |
-| EXPIREAT | ✅ |
-| PEXPIREAT | ✅ |
-| PERSIST | ✅ |
-| TTL | ✅ |
-| PTTL | ✅ |
-| EXPIRETIME | ✅ |
-| PEXPIRETIME | ✅ |
-| TYPE | ✅ |
-| RENAME | ✅ |
-| RENAMENX | ✅ |
-| KEYS | ✅ |
+| PEXPIRE | ✅ | |
+| EXPIREAT | ✅ | |
+| PEXPIREAT | ✅ | |
+| PERSIST | ✅ | |
+| TTL | ✅ | |
+| PTTL | ✅ | |
+| EXPIRETIME | ✅ | |
+| PEXPIRETIME | ✅ | |
+| TYPE | ✅ | |
+| RENAME | ✅ | |
+| RENAMENX | ✅ | |
+| KEYS | ✅ | |
 | SCAN | ✅ | MATCH, COUNT, TYPE |
-| RANDOMKEY | ✅ |
-| COPY | ✅ |
-| TOUCH | ✅ |
+| RANDOMKEY | ✅ | |
+| COPY | ✅ | |
+| TOUCH | ✅ | |
 | OBJECT | ✅ | ENCODING, REFCOUNT, IDLETIME |
+| DUMP | ✅ | Emulator-internal format |
+| RESTORE | ✅ | Emulator-internal format |
+| SORT | ✅ | ALPHA, ASC/DESC, LIMIT, STORE, BY, GET |
+| SORT_RO | ✅ | Read-only variant |
+| WAIT | ✅ | |
+| MOVE | ✅ | |
 
 ## Pub/Sub
 
-| Command | Status |
-|---------|--------|
-| SUBSCRIBE | ✅ |
-| UNSUBSCRIBE | ✅ |
-| PUBLISH | ✅ |
-| PSUBSCRIBE | ✅ |
-| PUNSUBSCRIBE | ✅ |
+| Command | Status | Notes |
+|---------|--------|-------|
+| SUBSCRIBE | ✅ | |
+| UNSUBSCRIBE | ✅ | |
+| PUBLISH | ✅ | |
+| PSUBSCRIBE | ✅ | |
+| PUNSUBSCRIBE | ✅ | |
 | PUBSUB | ✅ | CHANNELS, NUMSUB, NUMPAT |
+| SSUBSCRIBE | ✅ | Sharded pub/sub |
+| SUNSUBSCRIBE | ✅ | Sharded pub/sub |
+| SPUBLISH | ✅ | Sharded pub/sub |
 
 ## Transactions
 
@@ -170,27 +217,82 @@
 | WATCH | ✅ |
 | UNWATCH | ✅ |
 
-## Server Commands
+## HyperLogLog Commands
 
 | Command | Status |
 |---------|--------|
-| PING | ✅ |
-| ECHO | ✅ |
-| INFO | ✅ |
-| SELECT | ✅ |
-| DBSIZE | ✅ |
-| FLUSHDB | ✅ |
-| FLUSHALL | ✅ |
-| TIME | ✅ |
-| CONFIG GET/SET | ✅ |
-| CLIENT | ✅ |
-| COMMAND | ✅ |
+| PFADD | ✅ |
+| PFCOUNT | ✅ |
+| PFMERGE | ✅ |
 
-## Planned (Future Phases)
+## Geo Commands
 
-| Feature | Status |
-|---------|--------|
-| HyperLogLog (PFADD, PFCOUNT, PFMERGE) | 🔲 |
-| Geo (GEOADD, GEODIST, GEOSEARCH) | 🔲 |
-| Streams (XADD, XREAD, XGROUP) | 🔲 |
-| Lua Scripting (EVAL, EVALSHA) | 🔲 |
+| Command | Status | Notes |
+|---------|--------|-------|
+| GEOADD | ✅ | NX, XX, CH |
+| GEODIST | ✅ | m, km, mi, ft |
+| GEOHASH | ✅ | |
+| GEOPOS | ✅ | |
+| GEOSEARCH | ✅ | FROMMEMBER, FROMLONLAT, BYRADIUS, BYBOX |
+| GEOSEARCHSTORE | ✅ | STOREDIST |
+| GEORADIUS | ✅ | Deprecated — use GEOSEARCH |
+| GEORADIUS_RO | ✅ | Deprecated — use GEOSEARCH |
+| GEORADIUSBYMEMBER | ✅ | Deprecated — use GEOSEARCH |
+| GEORADIUSBYMEMBER_RO | ✅ | Deprecated — use GEOSEARCH |
+
+## Stream Commands
+
+| Command | Status | Notes |
+|---------|--------|-------|
+| XADD | ✅ | Auto-ID, MAXLEN, MINID, NOMKSTREAM |
+| XLEN | ✅ | |
+| XRANGE | ✅ | COUNT |
+| XREVRANGE | ✅ | COUNT |
+| XREAD | ✅ | COUNT, BLOCK |
+| XTRIM | ✅ | MAXLEN, MINID |
+| XDEL | ✅ | |
+| XINFO | ✅ | STREAM, GROUPS, CONSUMERS |
+| XGROUP | ✅ | CREATE, DESTROY, SETID, CREATECONSUMER, DELCONSUMER |
+| XREADGROUP | ✅ | GROUP, COUNT, BLOCK, NOACK |
+| XACK | ✅ | |
+| XPENDING | ✅ | Summary and extended form |
+| XCLAIM | ✅ | |
+| XAUTOCLAIM | ✅ | COUNT, JUSTID |
+| XSETID | ✅ | |
+
+## Scripting Commands
+
+| Command | Status | Notes |
+|---------|--------|-------|
+| EVAL | ✅ | Full Lua via LuaScripting package |
+| EVALSHA | ✅ | |
+| EVAL_RO | ✅ | |
+| EVALSHA_RO | ✅ | |
+| SCRIPT LOAD | ✅ | |
+| SCRIPT EXISTS | ✅ | |
+| SCRIPT FLUSH | ✅ | |
+| SCRIPT KILL | ✅ | No-op (synchronous execution) |
+
+## Server Commands
+
+| Command | Status | Notes |
+|---------|--------|-------|
+| PING | ✅ | |
+| ECHO | ✅ | |
+| INFO | ✅ | |
+| SELECT | ✅ | |
+| DBSIZE | ✅ | |
+| FLUSHDB | ✅ | |
+| FLUSHALL | ✅ | |
+| SWAPDB | ✅ | Atomic database swap |
+| TIME | ✅ | |
+| CONFIG GET/SET | ✅ | |
+| CLIENT | ✅ | ID, GETNAME, SETNAME, INFO, LIST, SETINFO |
+| COMMAND | ✅ | |
+| CLUSTER | ✅ | Returns cluster_enabled:0 |
+| SLOWLOG | ✅ | GET, LEN, RESET |
+| MEMORY | ✅ | USAGE |
+| DEBUG | ✅ | SLEEP |
+| AUTH | ✅ | |
+| QUIT | ✅ | |
+| RESET | ✅ | |
