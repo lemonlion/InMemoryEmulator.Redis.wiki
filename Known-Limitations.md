@@ -31,6 +31,8 @@ These features are present but behave slightly differently from real Redis:
 | Blocking commands (BLPOP, BRPOP, BLMPOP, BZPOPMIN, etc.) | Blocking with timeout capped at 5s for zero-timeout to prevent test hangs | Blocks indefinitely with timeout 0 |
 | Lua scripting | Full Lua via MoonSharp (requires separate `InMemoryEmulator.Redis.LuaScripting` package). Without the package, only simple patterns like `return 1` are handled. | Built-in Lua interpreter |
 | HyperLogLog precision | Uses SHA-256 based hashing; cardinality estimates may differ slightly from real Redis | Uses specific HyperLogLog++ algorithm with dense/sparse encoding |
+| SPUBLISH (sharded pub/sub) | Routes through regular pub/sub channels in standalone mode | Requires cluster mode; SSUBSCRIBE clients only |
+| HGETDEL, HGETEX, HSETEX | Fully supported in emulator (Redis 8.0+ commands) | Only available in Redis 8.0+; not present in Redis 7.x |
 
 ## Not Implemented
 

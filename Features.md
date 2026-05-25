@@ -68,9 +68,9 @@
 | HEXPIRETIME | ✅ | Per-field expiry timestamp |
 | HPEXPIRETIME | ✅ | Per-field expiry timestamp (ms) |
 | HPERSIST | ✅ | Remove per-field expiry |
-| HGETDEL | ✅ | Get and delete fields |
-| HGETEX | ✅ | Get with expiry modification |
-| HSETEX | ✅ | Set with per-field expiry |
+| HGETDEL | ✅ | Redis 8.0+ — Get and delete fields |
+| HGETEX | ✅ | Redis 8.0+ — Get with expiry modification |
+| HSETEX | ✅ | Redis 8.0+ — Set with per-field expiry |
 
 ## List Commands
 

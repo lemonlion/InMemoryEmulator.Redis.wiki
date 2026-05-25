@@ -118,9 +118,9 @@ Legend:
 | **HPERSIST** | ✅ | ✅ | Remove per-field expiration |
 | **HPTTL** | ✅ | ✅ | Per-field time-to-live in milliseconds |
 | **HTTL** | ✅ | ✅ | Per-field time-to-live in seconds |
-| **HGETDEL** | ✅ | ✅ | Get field value and delete it |
-| **HGETEX** | ✅ | ✅ | Get field value with expiry modification |
-| **HSETEX** | ✅ | ✅ | Set field with per-field expiration |
+| **HGETDEL** | ✅ | ✅ | Redis 8.0+ — Get field value and delete it |
+| **HGETEX** | ✅ | ✅ | Redis 8.0+ — Get field value with expiry modification |
+| **HSETEX** | ✅ | ✅ | Redis 8.0+ — Set field with per-field expiration |
 
 **Hash Commands: ✅ 28 of 28**
 
@@ -323,7 +323,7 @@ Legend:
 | ↳ SHARDNUMSUB | ✅ | ✅ | Routes through regular channels (standalone) |
 | **SSUBSCRIBE** | ✅ | ✅ | Routes through regular pub/sub (standalone mode) |
 | **SUNSUBSCRIBE** | ✅ | ✅ | Routes through regular pub/sub (standalone mode) |
-| **SPUBLISH** | ✅ | ✅ | Sharded publish — routes through regular pub/sub (standalone) |
+| **SPUBLISH** | ⚠️ | ✅ | Routes through regular pub/sub (standalone); real Redis requires cluster mode for SSUBSCRIBE delivery |
 
 **Pub/Sub Commands: ✅ 13 of 13**
 
