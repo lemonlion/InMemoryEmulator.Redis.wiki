@@ -32,7 +32,7 @@ These features are present but behave slightly differently from real Redis:
 | Lua scripting | Full Lua via MoonSharp (requires separate `InMemoryEmulator.Redis.LuaScripting` package). Without the package, only simple patterns like `return 1` are handled. | Built-in Lua interpreter |
 | HyperLogLog precision | Uses SHA-256 based hashing; cardinality estimates may differ slightly from real Redis | Uses specific HyperLogLog++ algorithm with dense/sparse encoding |
 | SPUBLISH (sharded pub/sub) | Routes through regular pub/sub channels in standalone mode | Requires cluster mode; SSUBSCRIBE clients only |
-| HGETDEL, HGETEX, HSETEX | Fully supported in emulator (Redis 8.0+ commands) | Only available in Redis 8.0+; not present in Redis 7.x |
+| HGETDEL, HGETEX, HSETEX | Fully supported (Redis 8.0+ commands) | Requires Redis 8.0+ |
 
 ## Not Implemented
 
@@ -48,4 +48,4 @@ These features are present but behave slightly differently from real Redis:
 
 If you find a behavioral difference between the emulator and real Redis that isn't listed here, please report it. The goal is **complete parity** — any divergence is considered a bug.
 
-All 468 integration tests are verified against real Redis 7 in Docker to ensure parity.
+All 468 integration tests are verified against real Redis (latest) in Docker to ensure parity.
