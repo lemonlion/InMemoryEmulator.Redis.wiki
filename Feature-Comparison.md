@@ -264,9 +264,9 @@ Legend:
 | ↳ REPLACE | ✅ | ✅ | |
 | ↳ DESTINATION DB | ✅ | ✅ | |
 | **TOUCH** | ✅ | ✅ | |
-| **OBJECT** | ⚠️ | ✅ | |
-| ↳ ENCODING | ⚠️ | ✅ | Returns simplified encoding names |
-| ↳ REFCOUNT | ✅ | ✅ | Always returns 1 |
+| **OBJECT** | ✅ | ✅ | |
+| ↳ ENCODING | ✅ | ✅ | Returns realistic encoding names (int/embstr/raw, listpack/quicklist, etc.) |
+| ↳ REFCOUNT | ✅ | ✅ | Always returns 1; returns nil for nonexistent key |
 | ↳ IDLETIME | ✅ | ✅ | Always returns 0 |
 | ↳ FREQ | ✅ | ✅ | Always returns 0 |
 | ↳ HELP | ✅ | ✅ | |

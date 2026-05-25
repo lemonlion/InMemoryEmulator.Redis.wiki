@@ -23,7 +23,7 @@ These features are present but behave slightly differently from real Redis:
 |---------|-------------------|---------------------|
 | SLOWLOG | Accepts GET/LEN/RESET but doesn't actually track slow queries | Tracks queries exceeding `slowlog-log-slower-than` |
 | INFO | Returns static/minimal values sufficient for SDK handshake | Returns live metrics (memory, CPU, clients, etc.) |
-| OBJECT ENCODING | Returns simplified encoding names (e.g., always `embstr` for strings) | Returns actual internal encoding (`int`, `embstr`, `raw`, `ziplist`, `listpack`, etc.) |
+| OBJECT ENCODING | Returns realistic encoding names based on value type and size (int/embstr/raw for strings, listpack/quicklist for lists, listpack/hashtable for hashes, listpack/hashtable/intset for sets, listpack/skiplist for sorted sets). Thresholds mirror Redis 7+ defaults but are approximate since the emulator uses different internal data structures. | Returns actual internal encoding based on true memory layout |
 | MEMORY USAGE | Returns approximate per-key size estimate | Returns actual memory usage including overhead |
 | Active expiry timing | May differ slightly in timing | Samples exactly 20 keys per 100ms cycle |
 | WAIT | Always returns 0 (no replicas) | Returns number of replicas that acknowledged write |
@@ -40,7 +40,7 @@ These features are present but behave slightly differently from real Redis:
 |---------|--------|
 | Redis Functions (FUNCTION, FCALL, FCALL_RO) | Redis 7.0+ — 9 commands, could be added |
 | CLIENT KILL / PAUSE / UNPAUSE / UNBLOCK | Connection management — could be added |
-| OBJECT HELP / OBJECT FREQ | Minimal OBJECT support |
+| OBJECT HELP | Returns empty array instead of actual help text |
 | SUBSCRIBE multi-channel confirmation | Redis sends one confirmation per channel; emulator sends one for the last channel |
 | CONFIG SET side effects | CONFIG SET accepts commands but doesn't change emulator behavior |
 
